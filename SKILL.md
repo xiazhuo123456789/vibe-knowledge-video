@@ -1,10 +1,10 @@
 ---
 name: vibe-knowledge-video
 description: "Vibe知识大赏风格 AI 知识视频制作流水线——把数学/概率/哲学等硬知识拍成电影感短视频。逆向工程自抖音 @Iwanau/@Juno/叁号暗房 的 Claude Opus 5.5 代码生成视频系列。关键词：知识视频、科普视频、Vibe知识大赏、AI视频、代码做视频、抖音知识号、月老的算法、运气的形状、虚无主义视频、Canvas动画视频"
-version: "2.4.0"
+version: "2.5.0"
 author: "CodeBuddy AI"
 created: "2026-10-09"
-updated: "2026-10-25"
+updated: "2026-12-11"
 ---
 
 # Vibe 知识大赏 · AI 知识视频制作
@@ -138,6 +138,7 @@ Vibe知识大赏 | 《标题》一句话钩子？
 8. **（v2.0）先找形象，再写句子。** 概念先落到叫得出日常名字的东西上；画不出的句子改句子，不硬配抽象动画。全片一个核心比喻用到底。
 9. **（v2.0）字幕说人话，屏上给证据。** 术语、公式、精确数字做成画面小字/标注，不占字幕；屏上的数是真算的（固定种子模拟 + 屏上计数），示意必标注。
 10. **（v2.0）一屏一件事，颜色是词汇。** 每一刻只有一个主体在动；每种强调色全片一个含义不破例；底部字幕带（约 82%–95%）任何东西不许伸进来。
+11. **（v2.5）动效交接必须留空档。** 同一个坐标区域同一时刻只跑一条动效；上一个元素淡出归零后隔 0.3s，下一个才能进场。入口写在 `window.TIMELINE`，改完跑 `python3 scripts/check_timeline.py $PWD/index.html` 机检，间隔 < 0.15s 直接判不合格。卡片版式与真素材取用见 `references/borrow-from-broll.md`。
 
 ## 四、参考文件
 
@@ -160,6 +161,7 @@ Vibe知识大赏 | 《标题》一句话钩子？
 
 **风格与模板层**
 
+- `references/borrow-from-broll.md` — **（v2.5）卡片与动效纪律**：五类卡片参数、真截图取用四步、动效六条、重叠症状对照表、`scripts/check_timeline.py` 用法与三方实测
 - `references/style-guide.md` — 风格 DNA 完整规范（布局坐标、配色、字体、五区结构、文献再现规范）
 - `references/narrative-templates.md` — 8 条原片的叙事弧逐段拆解 + 通用剧本模板
 - `references/prompt-brief.md` — 可直接填空的 XML 创作简报模板
